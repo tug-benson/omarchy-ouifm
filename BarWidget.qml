@@ -28,6 +28,7 @@ BarWidget {
         if ("anchorItem" in t) t.anchorItem = button
         if ("hostWidget" in t) t.hostWidget = root
         if ("settings" in t) t.settings = root.settings
+        if ("fixedEdge" in t) t.fixedEdge = root.fixedEdge
     }
 
     function togglePanel() {
@@ -44,11 +45,17 @@ BarWidget {
         return false
     }
 
-    implicitWidth: button.implicitWidth
-    implicitHeight: button.implicitHeight
+    // Omarchy 4.5 / 4.6+ bar geometry: root.vertical is true on left/right
+    // bars, root.barSize is the cross-axis thickness, and root.fixedEdge says
+    // which edge stays put when the widget grows. BarIconButton flips its own
+    // slot for vertical bars; keep our outer geometry on the cross axis.
+    implicitWidth: root.vertical ? Math.max(1, root.barSize) : button.implicitWidth
+    implicitHeight: root.vertical ? button.implicitHeight : Math.max(1, root.barSize)
 
     onBarChanged: injectPanel()
     onSettingsChanged: injectPanel()
+    onVerticalChanged: Qt.callLater(root.injectPanel)
+    onFixedEdgeChanged: Qt.callLater(root.injectPanel)
 
     // ── Bar button ──
     BarIconButton {

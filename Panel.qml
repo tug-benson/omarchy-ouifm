@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Standalone floating panel (kind: "panel") — summoned via `omarchy-shell shell summon io.github.tug-benson.omarchy-ouifm '{}'`
@@ -62,7 +63,7 @@ Item {
         // Dim background
         Rectangle {
             anchors.fill: parent
-            color: Util.alpha(Color.background, 0.35)
+            color: Util.alpha(Commons.Color.background, 0.35)
             MouseArea {
                 anchors.fill: parent
                 onClicked: root.close()
@@ -74,8 +75,8 @@ Item {
             width: Math.min(parent.width - Style.space(32), Style.space(380))
             height: Math.min(parent.height - Style.space(32), flick.contentHeight + Style.space(40))
             anchors.centerIn: parent
-            color: Color.background
-            borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+            color: Commons.Color.background
+            borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
             radius: Style.cornerRadius
 
             Flickable {
@@ -100,7 +101,7 @@ Item {
                             font.family: Style.font.family
                             font.pixelSize: Style.font.title
                             font.bold: true
-                            color: Color.foreground
+                            color: Commons.Color.foreground
                             Layout.fillWidth: true
                         }
                         Button {

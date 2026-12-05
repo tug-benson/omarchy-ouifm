@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -16,6 +17,7 @@ Panel {
     property var anchorItem: null
     property var bar: null
     property var settings: null
+    property string fixedEdge: "end"
 
     readonly property var service: hostWidget && hostWidget.service
         ? hostWidget.service
@@ -83,7 +85,7 @@ Panel {
                         text: "Streams via Infomaniak (MP3 128k) • Images via ouifm.fr"
                         font.family: fontFam
                         font.pixelSize: Style.font.caption - 1
-                        color: Color.muted
+                        color: Commons.Color.muted
                         opacity: 0.6
                         wrapMode: Text.Wrap
                     }

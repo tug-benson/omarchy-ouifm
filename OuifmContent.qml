@@ -5,6 +5,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import QtQuick.Effects
 import "visualizers/siriwave.js" as VisSiri
@@ -72,9 +73,9 @@ ColumnLayout {
     }
 
     readonly property string fontFam: Style.font.family
-    readonly property color fg: Color.foreground
-    readonly property color cAccent: Color.accent
-    readonly property color cMuted: Color.muted
+    readonly property color fg: Commons.Color.foreground
+    readonly property color cAccent: Commons.Color.accent
+    readonly property color cMuted: Commons.Color.muted
 
     // Favorites + search logic
     readonly property var favStations: service ? service.favoriteStations() : []
@@ -107,7 +108,7 @@ ColumnLayout {
         implicitHeight: Style.space(68)
         radius: Style.space(8)
         clip: true
-        color: Color.background
+        color: Commons.Color.background
         border.color: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.22)
         border.width: 1
 
@@ -130,7 +131,7 @@ ColumnLayout {
         }
         Rectangle {
             anchors.fill: parent
-            color: Util.alpha(Color.background, 0.58)
+            color: Util.alpha(Commons.Color.background, 0.58)
         }
         // Accent bottom line
         Rectangle {
@@ -202,8 +203,8 @@ ColumnLayout {
             implicitWidth: liveRow.implicitWidth + Style.space(12)
             implicitHeight: Style.space(20)
             radius: Style.space(10)
-            color: Util.alpha(Color.urgent, 0.18)
-            border.color: Util.alpha(Color.urgent, 0.55)
+            color: Util.alpha(Commons.Color.urgent, 0.18)
+            border.color: Util.alpha(Commons.Color.urgent, 0.55)
             border.width: 1
             RowLayout {
                 id: liveRow
@@ -213,7 +214,7 @@ ColumnLayout {
                     Layout.preferredWidth: 6
                     Layout.preferredHeight: 6
                     radius: 3
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                     SequentialAnimation on opacity {
                         loops: Animation.Infinite
                         running: service && service.isPlaying
@@ -227,7 +228,7 @@ ColumnLayout {
                     font.family: fontFam
                     font.pixelSize: Style.font.caption - 1
                     font.bold: true
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                 }
             }
         }
@@ -305,7 +306,7 @@ ColumnLayout {
                 text: service && service.isPlaying ? "Live — Rock'n'roll" : (service && service.lastError ? service.lastError : "Select a station")
                 font.family: fontFam
                 font.pixelSize: Style.font.bodySmall
-                color: service && service.lastError ? Color.urgent : cMuted
+                color: service && service.lastError ? Commons.Color.urgent : cMuted
                 elide: Text.ElideRight
             }
             RowLayout {
@@ -563,8 +564,8 @@ ColumnLayout {
                     Layout.fillWidth: true
                     implicitHeight: Style.space(36)
                     radius: Style.space(6)
-                    color: service && service.currentId === modelData.id && service.isPlaying ? Util.alpha(Color.accent, 0.18) : Qt.rgba(1,1,1,0.04)
-                    border.color: service && service.currentId === modelData.id ? Color.accent : Qt.rgba(1,1,1,0.08)
+                    color: service && service.currentId === modelData.id && service.isPlaying ? Util.alpha(Commons.Color.accent, 0.18) : Qt.rgba(1,1,1,0.04)
+                    border.color: service && service.currentId === modelData.id ? Commons.Color.accent : Qt.rgba(1,1,1,0.08)
                     border.width: service && service.currentId === modelData.id ? 1 : 0
                     RowLayout {
                         anchors.fill: parent
@@ -594,7 +595,7 @@ ColumnLayout {
                             font.family: fontFam
                             font.pixelSize: Style.font.bodySmall
                             font.bold: service && service.currentId === favRow.modelData.id
-                            color: service && service.currentId === favRow.modelData.id && service.isPlaying ? Color.accent : fg
+                            color: service && service.currentId === favRow.modelData.id && service.isPlaying ? Commons.Color.accent : fg
                             elide: Text.ElideRight
                         }
                         // Play indicator
@@ -604,7 +605,7 @@ ColumnLayout {
                             text: ""
                             font.family: "JetBrainsMono Nerd Font"
                             font.pixelSize: Style.font.caption
-                            color: Color.accent
+                            color: Commons.Color.accent
                         }
                         Button {
                             iconText: ""
@@ -720,11 +721,11 @@ ColumnLayout {
                         radius: Style.space(6)
                         color: {
                             if (!service) return Qt.rgba(1,1,1,0.04)
-                            if (service.currentId === modelData.id && service.isPlaying) return Util.alpha(Color.accent, 0.18)
+                            if (service.currentId === modelData.id && service.isPlaying) return Util.alpha(Commons.Color.accent, 0.18)
                             if (mouse.containsMouse) return Qt.rgba(1,1,1,0.08)
                             return Qt.rgba(1,1,1,0.04)
                         }
-                        border.color: service && service.currentId === modelData.id ? Color.accent : Qt.rgba(1,1,1,0.08)
+                        border.color: service && service.currentId === modelData.id ? Commons.Color.accent : Qt.rgba(1,1,1,0.08)
                         border.width: service && service.currentId === modelData.id ? 1 : 0
 
                         RowLayout {
@@ -760,8 +761,8 @@ ColumnLayout {
                                     font.pixelSize: Style.font.bodySmall
                                     font.bold: service && service.currentId === row.modelData.id
                                     color: {
-                                        if (service && service.isFavorite(row.modelData.id)) return Color.accent
-                                        if (service && service.currentId === row.modelData.id && service.isPlaying) return Color.accent
+                                        if (service && service.isFavorite(row.modelData.id)) return Commons.Color.accent
+                                        if (service && service.currentId === row.modelData.id && service.isPlaying) return Commons.Color.accent
                                         return fg
                                     }
                                     elide: Text.ElideRight
@@ -782,7 +783,7 @@ ColumnLayout {
                                 text: ""
                                 font.family: "JetBrainsMono Nerd Font"
                                 font.pixelSize: Style.font.body
-                                color: Color.accent
+                                color: Commons.Color.accent
                             }
                             // Favorite star toggle
                             Button {
